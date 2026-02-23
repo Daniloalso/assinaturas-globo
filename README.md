@@ -241,21 +241,13 @@ trace=699a655fe022f47527b902c6f084251 span=527b902c6f084251 ...
 
 ------------------------------------------------------------------------
 
-# 📨 Kafka
-
--   Producer configurado com acks=all
--   Retry configurado
--   Consumer com commit manual
-
-------------------------------------------------------------------------
-
 # 🧾 Regras de Negócio Importantes
 
 ### Assinatura
 
 -   Um usuário pode ter múltiplas assinaturas
 -   Apenas uma ATIVA
--   Após 3 falhas de renovação → SUSPENSA
+-   Após 3 falhas de renovação → CANCELADA para a próxima vigência
 -   Snapshot do valor do plano no momento da contratação
 
 ------------------------------------------------------------------------
@@ -282,6 +274,7 @@ Profile padrão: local
 
 # 📈 Próximos Passos (Evolução Natural)
 
+-   Fluxo de pagamento orientado a evento
 -   CI/CD pipeline
 -   Testcontainers
 -   Contract testing
