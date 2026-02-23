@@ -1,0 +1,98 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api/v1
+
+app:
+  pagamento:
+    url: http://wiremock:8080
+
+spring:
+  application:
+    name: assinaturas-service
+
+  datasource:
+    url: jdbc:postgresql://postgres:5432/assinaturas
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+    hikari:
+      pool-name: AssinaturasHikariCP
+      minimum-idle: 5
+      maximum-pool-size: 10
+      idle-timeout: 300000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      validation-timeout: 5000
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+  data:
+    redis:
+      host: redis
+      port: 6379
+
+  kafka:
+    bootstrap-servers: kafka:9092
+    consumer:
+      group-id: assinaturas-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+    producer:
+      acks: all
+      retries: 3
+      properties:
+        linger.ms: 5
+
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+      exposure:
+        include: health,info,metrics,prometheus
+
+  endpoint:
+    health:
+      show-details: always
+
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+  tracing:
+    sampling:
+      probability: 1.0
+
+  zipkin:
+    tracing:
+      endpoint: http://zipkin:9411/api/v2/spans
+
+springdoc:
+  api-docs:
+    path: /docs
+  swagger-ui:
+    operationsSorter: method
+    tagsSorter: alpha
+  show-actuator: false
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level trace=%X{traceId} span=%X{spanId} %logger{36} - %msg%n"
+  level:
+    root: INFO
+    org.hibernate.SQL: INFO
+    org.springframework.kafka: INFO
+    com.zaxxer.hikari: INFO

@@ -1,0 +1,15 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/pagamentos"
+  },
+  "response": {
+    "status": 200,
+    "jsonBody": {
+      "status": "REPROVADO"
+    },
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}

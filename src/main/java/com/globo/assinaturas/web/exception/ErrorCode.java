@@ -1,0 +1,10 @@
+package com.globo.assinaturas.web.exception;
+
+public enum ErrorCode {
+    ASSINATURA_ATIVA_EXISTENTE,
+    ASSINATURA_NAO_ENCONTRADA,
+    ASSINATURA_DESATIVADA,
+    PLANO_NAO_ENCONTRADO,
+    USUARIO_NAO_ENCONTRADO,
+    EMAIL_JA_FOI_CADASTRADO,
+}
